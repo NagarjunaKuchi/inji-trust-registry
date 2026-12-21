@@ -14,3 +14,4 @@ helm upgrade --install trust-registry helm/inji-trust-registry \
 - **Secrets.** Use `existingSecret` in production. The chart-created secret is for development and requires an admin password of at least 12 characters.
 - **TLS.** The app serves HTTP on 8080. Terminate TLS at the ingress or gateway.
 - **Copies of SQL.** `helm/inji-trust-registry/files/*.sql` copy `db/init/*.sql`; CI fails if they differ.
+- **Admin logins.** With `adminOperators.existingSecret`, each operator has their own login from a file of `username:bcrypt-hash` lines; without it, the chart uses the single `ADMIN_USERNAME` and `ADMIN_PASSWORD` pair.

@@ -90,12 +90,20 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    /** Credentials come from the environment; the password is BCrypt-hashed at startup and never compared in clear text. */
+    /**
+     * Administrators come from an operators file (one BCrypt hash per operator) when registry.admin.operators-file
+     * is set; otherwise from the single ADMIN_USERNAME / ADMIN_PASSWORD pair. The password is BCrypt-hashed at
+     * startup and never compared in clear text.
+     */
     @Bean
     UserDetailsService userDetailsService(
-            @Value("${registry.admin.username}") String username,
-            @Value("${registry.admin.password}") String password,
+            @Value("${registry.admin.operators-file:}") String operatorsFile,
+            @Value("${registry.admin.username:}") String username,
+            @Value("${registry.admin.password:}") String password,
             PasswordEncoder encoder) {
+        if (operatorsFile != null && !operatorsFile.isBlank()) {
+            return new InMemoryUserDetailsManager(AdminOperators.load(java.nio.file.Path.of(operatorsFile.strip()), ADMIN_ROLE));
+        }
         AdminCredentials.validate(username, password);
         return new InMemoryUserDetailsManager(
             User.withUsername(username).password(encoder.encode(password)).roles(ADMIN_ROLE).build());

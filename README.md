@@ -23,8 +23,9 @@ rate limiting, Certify / Mimoto / Inji Verify integration.
 |---|---|---|---|
 | `POSTGRES_PASSWORD` | yes (Compose) | – | PostgreSQL password (also used by the app) |
 | `POSTGRES_DB` / `POSTGRES_USER` | no | `inji_trust` / `inji_trust` | Database and role created on first start |
-| `ADMIN_PASSWORD` | yes | – | Administrator password: at least 12 characters and at most 72 bytes in UTF-8 (BCrypt limit). The app refuses to start otherwise |
+| `ADMIN_PASSWORD` | yes, unless `ADMIN_OPERATORS_FILE` is set | – | Administrator password: at least 12 characters and at most 72 bytes in UTF-8 (BCrypt limit). The app refuses to start otherwise |
 | `ADMIN_USERNAME` | no | `admin` | Administrator user name: non-blank, no leading/trailing whitespace, no `:`, max 128 chars |
+| `ADMIN_OPERATORS_FILE` | no | – | Path to a file with one `username:bcrypt-hash` line per operator (create each line with `htpasswd -nbB name 'password'`; `#` starts a comment). When set, every operator signs in with their own login and `ADMIN_USERNAME`/`ADMIN_PASSWORD` are ignored. The app refuses to start if the file is unreadable, empty, has a repeated name or a non-BCrypt hash |
 | `APP_PORT` | no | `8080` | Published port (Compose) |
 | `DB_URL` / `DB_USERNAME` / `DB_PASSWORD` | app only | localhost / `inji_trust` / – | JDBC settings when running the jar without Compose (Compose sets them) |
 

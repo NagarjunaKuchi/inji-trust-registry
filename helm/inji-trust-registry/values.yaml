@@ -25,6 +25,12 @@ secrets:
   adminUsername: admin
   adminPassword: ""   # at least 12 characters
 
+# Per-operator admin logins. Set to a Secret holding a file of "username:bcrypt-hash" lines (htpasswd -nbB format).
+# When set, each operator signs in with their own login and secrets.adminUsername/adminPassword are not used.
+adminOperators:
+  existingSecret: ""
+  key: operators
+
 # Applies db/init/01-schema.sql before install and upgrade, only when trust.issuer does not exist yet.
 migration:
   enabled: true

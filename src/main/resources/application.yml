@@ -40,7 +40,9 @@ management:
 registry:
   admin:
     username: ${ADMIN_USERNAME:admin}
-    password: ${ADMIN_PASSWORD}         # required, min 12 chars; never committed
+    password: ${ADMIN_PASSWORD:}        # required unless operators-file is set, min 12 chars; never committed
+    # Optional: file with one "username:bcrypt-hash" line per operator (htpasswd -nbB format); replaces the pair above
+    operators-file: ${ADMIN_OPERATORS_FILE:}
 
 springdoc:
   api-docs:

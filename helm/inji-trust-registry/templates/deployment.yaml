@@ -29,10 +29,14 @@ spec:
             - { name: DB_USERNAME, value: {{ .Values.database.username | quote }} }
             - name: DB_PASSWORD
               valueFrom: { secretKeyRef: { name: {{ include "itr.secretName" . }}, key: DB_PASSWORD } }
+            {{- if .Values.adminOperators.existingSecret }}
+            - { name: ADMIN_OPERATORS_FILE, value: /etc/registry/operators/{{ .Values.adminOperators.key }} }
+            {{- else }}
             - name: ADMIN_USERNAME
               valueFrom: { secretKeyRef: { name: {{ include "itr.secretName" . }}, key: ADMIN_USERNAME } }
             - name: ADMIN_PASSWORD
               valueFrom: { secretKeyRef: { name: {{ include "itr.secretName" . }}, key: ADMIN_PASSWORD } }
+            {{- end }}
             {{- with .Values.extraEnv }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
@@ -49,5 +53,12 @@ spec:
           resources: {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
             - { name: tmp, mountPath: /tmp }
+            {{- if .Values.adminOperators.existingSecret }}
+            - { name: operators, mountPath: /etc/registry/operators, readOnly: true }
+            {{- end }}
       volumes:
         - { name: tmp, emptyDir: {} }
+        {{- if .Values.adminOperators.existingSecret }}
+        - name: operators
+          secret: { secretName: {{ .Values.adminOperators.existingSecret }}, defaultMode: 0440 }
+        {{- end }}
