@@ -1,0 +1,19 @@
+{{- if .Values.virtualService.enabled }}
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: {{ include "itr.fullname" . }}
+  labels: {{- include "itr.labels" . | nindent 4 }}
+spec:
+  hosts: [{{ required "virtualService.host is required" .Values.virtualService.host | quote }}]
+  gateways: {{- toYaml .Values.virtualService.gateways | nindent 4 }}
+  http:
+    - match:
+        - uri: { prefix: /v1/authorizations }
+        - uri: { prefix: /v1/openapi.json }
+        - uri: { prefix: /actuator/health }
+      route:
+        - destination:
+            host: {{ include "itr.fullname" . }}
+            port: { number: {{ .Values.service.port }} }
+{{- end }}

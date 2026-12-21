@@ -2,7 +2,7 @@ name: Maven CI
 
 on:
   push:
-    branches: [ main, "fix/**" ]
+    branches: [ main, "fix/**", "feature/**" ]
   pull_request:
     branches: [ main ]
 
@@ -23,3 +23,19 @@ jobs:
           cache: maven
       - name: Verify with Maven (Testcontainers uses the runner Docker daemon)
         run: mvn --batch-mode --no-transfer-progress clean verify
+
+  helm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Chart SQL matches db/init
+        run: |
+          diff db/init/01-schema.sql helm/inji-trust-registry/files/01-schema.sql
+          diff db/init/02-sample-data.sql helm/inji-trust-registry/files/02-sample-data.sql
+      - uses: azure/setup-helm@v4
+      - name: Lint and render the chart
+        run: |
+          args="--set database.host=db --set secrets.dbPassword=x --set secrets.adminPassword=abcdefghijkl"
+          helm lint helm/inji-trust-registry $args
+          helm template t helm/inji-trust-registry $args --set ingress.enabled=true --set ingress.host=tr.example.org > /dev/null

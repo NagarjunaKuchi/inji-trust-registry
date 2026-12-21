@@ -1,0 +1,60 @@
+replicaCount: 1
+
+image:
+  repository: inji-trust-registry
+  tag: latest
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Database: use an existing PostgreSQL. The chart never creates one.
+database:
+  host: ""            # required
+  port: 5432
+  name: inji_trust
+  username: inji_trust
+
+# Secrets. Either let the chart create one from these values (development only),
+# or point to a Secret you manage with keys DB_PASSWORD, ADMIN_USERNAME, ADMIN_PASSWORD.
+existingSecret: ""
+secrets:
+  dbPassword: ""
+  adminUsername: admin
+  adminPassword: ""   # at least 12 characters
+
+# Applies db/init/01-schema.sql before install and upgrade, only when trust.issuer does not exist yet.
+migration:
+  enabled: true
+  image: postgres:16-alpine
+  loadSampleData: false
+
+# Public exposure. Only the read API, OpenAPI and health are routed; /v1/admin/** is never exposed here.
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: ""
+  tls: []             # [{ secretName: ..., hosts: [...] }]
+
+# Optional Istio route with the same public-only paths
+virtualService:
+  enabled: false
+  host: ""
+  gateways: []
+
+resources:
+  requests: { cpu: 100m, memory: 384Mi }
+  limits: { memory: 768Mi }
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities: { drop: ["ALL"] }
+
+extraEnv: []

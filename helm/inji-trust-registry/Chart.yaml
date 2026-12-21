@@ -1,0 +1,6 @@
+apiVersion: v2
+name: inji-trust-registry
+description: Inji trust registry (issuer authorisation lookups) with a public read API and an admin API
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
