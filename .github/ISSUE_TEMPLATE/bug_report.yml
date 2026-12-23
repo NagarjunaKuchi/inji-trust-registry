@@ -1,0 +1,78 @@
+name: Bug report
+description: Report a defect. Reproduce it first; severity is confirmed during triage.
+title: "fix: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here. Use the private reporting link on the issue chooser page or see `SECURITY.md`.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One line describing the defect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Version or commit, environment (local, staging, production) and relevant configuration.
+      placeholder: v0.1.0, staging
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Proposed severity
+      description: Your proposal. The Product Owner confirms it and applies the matching `sev-N` label. See `docs/severity-matrix.md`.
+      options:
+        - sev-1 (critical)
+        - sev-2 (high)
+        - sev-3 (medium)
+        - sev-4 (low)
+        - sev-5 (trivial)
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs and evidence
+      description: Logs, request and response samples, screenshots or links. Remove secrets and personal data first.
+
+  - type: checkboxes
+    id: drill
+    attributes:
+      label: Drill
+      options:
+        - label: This is a drill or exercise, not a real defect (the `drill` label will be applied).

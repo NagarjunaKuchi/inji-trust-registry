@@ -1,0 +1,64 @@
+name: Feature request
+description: Propose a new feature or change. The Product Owner triages it before any work starts.
+title: "feat: "
+labels: ["feature", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every change starts as a ticket. The Product Owner assesses it, agrees the acceptance criteria and relabels it `accepted`. No branch is created before that.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One line describing the feature.
+      placeholder: Rate-limit the public authorisation check
+    validations:
+      required: true
+
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+      description: Who needs this and why? What does it enable?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: A checklist the Product Owner can verify in staging. Each item must be testable.
+      value: |
+        - [ ]
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: Anything related that this ticket will not cover. Raise it as a separate ticket labelled `parking-lot`.
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and references
+      description: Related tickets, repositories, documents or decisions.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Technical notes
+      description: Optional design notes, API changes or non-functional requirements (performance, security).
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I understand no branch is created until the Product Owner accepts this ticket.
+          required: true
