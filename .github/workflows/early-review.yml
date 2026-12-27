@@ -1,0 +1,17 @@
+# Dismisses an early approval and keeps the review tracker and labels up to date.
+name: Review status
+
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+
+jobs:
+  early-review:
+    uses: NagarjunaKuchi/.github/.github/workflows/early-review.yml@main
+    permissions:
+      contents: read
+      checks: read
+      pull-requests: write

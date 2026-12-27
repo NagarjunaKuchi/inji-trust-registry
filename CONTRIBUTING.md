@@ -79,9 +79,11 @@ Refs: #<ticket>
 - Reviewers leave substantive comments; the author answers each one and pushes changes, and the reviewer re-approves.
 - The author never merges a PR that has no independent approval.
 - Required status checks must pass before merge:
-  - **Maven CI**: `mvn clean verify`, which runs the unit and integration tests against PostgreSQL through Testcontainers.
-  - **PR conventions**: branch name, PR title and ticket link checks.
-  - **Dependency and security scan**.
+  - **Build, unit and integration tests, and lint**: the tests run against PostgreSQL through Testcontainers.
+  - **PR conventions** (`governance / gate-1`): branch name, PR title, ticket link, description, size and AI disclosure.
+  - **Dependency and secret scans**.
+
+  The workflows come from the shared repository `NagarjunaKuchi/.github`.
 
   The required-check list is configured in the repository's branch protection settings, which are the source of truth.
 
