@@ -38,6 +38,15 @@ body:
       required: true
 
   - type: textarea
+    id: sub_tasks
+    attributes:
+      label: Sub-tasks
+      description: One small, separately deliverable piece per line. Turn each into a sub-issue after creating this ticket.
+      value: |
+        - [ ]
+        - [ ]
+
+  - type: textarea
     id: out_of_scope
     attributes:
       label: Out of scope
