@@ -1,0 +1,26 @@
+# The jobs live in the shared repository NagarjunaKuchi/.github. Changes here need a code owner's approval.
+name: Governance
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: governance-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  governance:
+    uses: NagarjunaKuchi/.github/.github/workflows/governance.yml@main
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      BOT_PRIVATE_KEY: ${{ secrets.BOT_PRIVATE_KEY }}
